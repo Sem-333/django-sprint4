@@ -6,11 +6,13 @@ from django.views.generic import TemplateView
 
 class AboutView(TemplateView):
     """Возвращает страницу 'О проекте'."""
+
     template_name = 'pages/about.html'
 
 
 class RulesView(TemplateView):
     """Возвращает страницу 'Наши правила'."""
+
     template_name = 'pages/rules.html'
 
 

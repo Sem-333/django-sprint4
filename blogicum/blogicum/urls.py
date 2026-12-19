@@ -25,7 +25,11 @@ urlpatterns = [
     path('pages/', include('pages.urls')),
     path('admin/', admin.site.urls),
     path('auth/', include('django.contrib.auth.urls')),
-    path('auth/registration/', blog_views.registration, name='registration'),
+    path(
+        'auth/registration/',
+        blog_views.registration,
+        name='registration'
+    ),
 ]
 
 handler403 = 'pages.views.csrf_failure'
@@ -33,4 +37,7 @@ handler404 = 'pages.views.page_not_found'
 handler500 = 'pages.views.server_error'
 
 if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    urlpatterns += static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT
+    )

@@ -4,7 +4,10 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
-from django.contrib.auth.forms import UserCreationForm, UserChangeForm  # <-- добавьте UserChangeForm
+from django.contrib.auth.forms import (
+    UserChangeForm,
+    UserCreationForm,
+)
 from django.contrib.auth import login
 from django.core.paginator import Paginator
 from django.http import Http404
@@ -42,7 +45,11 @@ def post_detail(request, post_id):
 
 def category_posts(request, category_slug):
     template = 'blog/category.html'
-    category = get_object_or_404(Category, slug=category_slug, is_published=True)
+    category = get_object_or_404(
+        Category,
+        slug=category_slug,
+        is_published=True
+    )
     post_list = Post.objects.filter(
         category=category,
         is_published=True,
@@ -81,7 +88,10 @@ def edit_profile(request):
     form = UserChangeForm(request.POST or None, instance=request.user)
     if form.is_valid():
         form.save()
-        return redirect('blog:profile', username=request.user.username)
+        return redirect(
+            'blog:profile',
+            username=request.user.username
+        )
     return render(request, 'blog/user.html', {'form': form})
 
 
@@ -92,7 +102,10 @@ def create_post(request):
         post = form.save(commit=False)
         post.author = request.user
         post.save()
-        return redirect('blog:profile', username=request.user.username)
+        return redirect(
+            'blog:profile',
+            username=request.user.username
+        )
     return render(request, 'blog/create.html', {'form': form})
 
 
@@ -100,8 +113,13 @@ def create_post(request):
 def edit_post(request, post_id):
     post = get_object_or_404(Post, id=post_id)
     if post.author != request.user:
-        return redirect('blog:post_detail', id=post.id)
-    form = PostForm(request.POST or None, files=request.FILES or None, instance=post)
+        return redirect('blog:post_detail', post_id=post.id)
+
+    form = PostForm(
+        request.POST or None,
+        files=request.FILES or None,
+        instance=post
+    )
     if form.is_valid():
         form.save()
         return redirect('blog:post_detail', post_id=post.id)
@@ -115,7 +133,10 @@ def delete_post(request, post_id):
         return redirect('blog:post_detail', post_id=post.id)
     if request.method == 'POST':
         post.delete()
-        return redirect('blog:profile', username=request.user.username)
+        return redirect(
+            'blog:profile',
+            username=request.user.username
+        )
     return render(request, 'blog/create.html', {'form': post})
 
 
@@ -133,18 +154,34 @@ def add_comment(request, post_id):
 
 @login_required
 def edit_comment(request, post_id, comment_id):
-    comment = get_object_or_404(Comment, id=comment_id, author=request.user)
+    comment = get_object_or_404(
+        Comment,
+        id=comment_id,
+        author=request.user
+    )
     form = CommentForm(request.POST or None, instance=comment)
     if form.is_valid():
         form.save()
         return redirect('blog:post_detail', post_id=post_id)
-    return render(request, 'blog/comment.html', {'form': form, 'comment': comment})
+    return render(
+        request,
+        'blog/comment.html',
+        {'form': form, 'comment': comment}
+    )
 
 
 @login_required
 def delete_comment(request, post_id, comment_id):
-    comment = get_object_or_404(Comment, id=comment_id, author=request.user)
+    comment = get_object_or_404(
+        Comment,
+        id=comment_id,
+        author=request.user
+    )
     if request.method == 'POST':
         comment.delete()
         return redirect('blog:post_detail', post_id=post_id)
-    return render(request, 'blog/comment.html', {'comment': comment})
+    return render(
+        request,
+        'blog/comment.html',
+        {'comment': comment}
+    )

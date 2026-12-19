@@ -23,7 +23,9 @@ class Category(models.Model):
         verbose_name='Опубликовано',
         help_text='Снимите галочку, чтобы скрыть публикацию.'
     )
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Добавлено')
+    created_at = models.DateTimeField(
+        auto_now_add=True, verbose_name='Добавлено'
+    )
 
     class Meta:
         verbose_name = 'категория'
@@ -42,7 +44,9 @@ class Location(models.Model):
         verbose_name='Опубликовано',
         help_text='Снимите галочку, чтобы скрыть публикацию.'
     )
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Добавлено')
+    created_at = models.DateTimeField(
+        auto_now_add=True, verbose_name='Добавлено'
+    )
 
     class Meta:
         verbose_name = 'местоположение'
@@ -70,15 +74,22 @@ class Post(models.Model):
         verbose_name='Местоположение'
     )
     category = models.ForeignKey(
-        Category, on_delete=models.SET_NULL, null=True, verbose_name='Категория'
+        Category,
+        on_delete=models.SET_NULL,
+        null=True,
+        verbose_name='Категория'
     )
-    image = models.ImageField(upload_to='posts/', blank=True, verbose_name='Фото')
+    image = models.ImageField(
+        upload_to='posts/', blank=True, verbose_name='Фото'
+    )
     is_published = models.BooleanField(
         default=True,
         verbose_name='Опубликовано',
         help_text='Снимите галочку, чтобы скрыть публикацию.'
     )
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Добавлено')
+    created_at = models.DateTimeField(
+        auto_now_add=True, verbose_name='Добавлено'
+    )
 
     class Meta:
         verbose_name = 'публикация'
@@ -104,7 +115,9 @@ class Comment(models.Model):
     author = models.ForeignKey(
         User, on_delete=models.CASCADE, verbose_name='Автор комментария'
     )
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Добавлено')
+    created_at = models.DateTimeField(
+        auto_now_add=True, verbose_name='Добавлено'
+    )
 
     class Meta:
         verbose_name = 'комментарий'
